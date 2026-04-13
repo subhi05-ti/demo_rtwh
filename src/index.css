@@ -1,0 +1,208 @@
+:root {
+	--bg: #f8fafc; /* gray-50 */
+	--card: #ffffff;
+	--muted: #6b7280; /* gray-500 */
+	--text: #0f172a; /* gray-900 */
+	--primary: #0ea5e9; /* sky-500 */
+	--accent: #06b6d4; /* teal-400 */
+}
+
+.dark {
+	/* Dark theme tokens: tuned for accessibility and contrast */
+	--bg: #071025; /* very dark navy */
+	--card: #0f1724; /* card surface - slightly lighter than page bg */
+	--muted: #9aa3ad; /* muted text */
+	--text: #e6f7ff; /* readable text on dark bg */
+	--primary: #38bdf8; /* accent for buttons/links */
+	--accent: #5eead4;
+}
+
+html, body, #root {
+	height: 100%;
+}
+
+body {
+	margin: 0;
+	font-family: Inter, 'Noto Sans', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+	background: var(--bg);
+	color: var(--text);
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+}
+
+/* Avoid content being hidden under the fixed header when using anchors or programmatic scrolling */
+:root { scroll-behavior: smooth; }
+html { scroll-padding-top: var(--header-height, 104px); }
+
+/* Performance hints: reduce layout churn and avoid heavy paint where possible */
+.will-change-transform { will-change: transform, opacity; }
+
+/* Respect user preference for reduced motion */
+@media (prefers-reduced-motion: reduce) {
+	* { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+}
+
+/* Generic card */
+.card, .Card {
+	background: var(--card);
+	color: var(--text);
+	border: 1px solid rgba(15,23,42,0.04);
+}
+
+/* buttons */
+.btn, .Button {
+	background: var(--primary);
+	color: #fff;
+	border-radius: 6px;
+	box-shadow: 0 1px 0 rgba(0,0,0,0.06);
+}
+
+/* small utilities */
+.muted { color: var(--muted); }
+
+/* ensure form inputs are visible in dark */
+input, textarea, select {
+	background: rgba(255,255,255,0.02);
+	color: var(--text);
+	border: 1px solid rgba(15,23,42,0.06);
+	padding: 0.45rem 0.5rem;
+}
+
+/* keep high contrast for outlines */
+*:focus {
+	outline: 3px solid rgba(56,189,248,0.25);
+	outline-offset: 2px;
+}
+
+/* small helper to invert gradients */
+.bg-inset {
+	background: linear-gradient(135deg, rgba(255,255,255,0.04), rgba(0,0,0,0.04));
+}
+
+/* Dark-theme helpers: map common light utility classes to dark variants for better contrast */
+.dark .bg-white,
+.dark .bg-gray-50 {
+	background: var(--card) !important;
+}
+
+.dark .text-gray-700,
+.dark .text-gray-600,
+.dark .text-gray-500 {
+	color: var(--muted) !important;
+}
+
+.dark .border-gray-200,
+.dark .border-gray-300 {
+	border-color: rgba(255,255,255,0.06) !important;
+}
+
+.dark .bg-gray-200 {
+	background: rgba(255,255,255,0.03) !important;
+}
+
+/* inputs in dark theme */
+.dark input,
+.dark textarea,
+.dark select {
+	background: rgba(255,255,255,0.03);
+	border-color: rgba(255,255,255,0.06);
+	color: var(--text);
+}
+
+/* cards and elevated surfaces in dark */
+.dark .card, .dark .Card {
+	background: var(--card);
+	border-color: rgba(255,255,255,0.04);
+	box-shadow: 0 6px 18px rgba(0,0,0,0.5);
+}
+
+/* buttons in dark theme should retain legibility */
+.dark .btn, .dark .Button {
+	background: linear-gradient(90deg, var(--primary), var(--accent));
+	color: #04121a;
+}
+
+/* ensure text colors used widely in templates are legible */
+.dark .text-white { color: var(--text) !important; }
+.dark .text-black { color: var(--text) !important; }
+
+/* Avoid fixed header overlap for anchor targets and programmatic scrolls.
+	 Uses the header height variable so it adapts if header is resized at runtime. */
+:target,
+h1[id], h2[id], h3[id], h4[id], section[id], article[id] {
+	scroll-margin-top: calc(var(--header-height, 104px) + 12px);
+}
+
+/* Also provide a small utility for manual offsets */
+.with-scroll-offset { scroll-margin-top: calc(var(--header-height, 104px) + 8px); }
+
+/* subtle divider color in dark */
+.dark hr, .dark .divider { border-color: rgba(255,255,255,0.03); }
+
+/* Tailwind opacity variants for bg-white (escape slash in selector) */
+.dark .bg-white\/50,
+.dark .bg-white\/60,
+.dark .bg-white\/70,
+.dark .bg-white\/80,
+.dark .bg-white\/90 {
+	background: rgba(255,255,255,0.03) !important;
+}
+
+/* Slightly more opaque surface for dialogs / headers */
+.dark .bg-white\/90.backdrop-blur-sm,
+.dark .bg-white\/80.backdrop-blur-sm,
+.dark .bg-white\/70.backdrop-blur-sm {
+	background: rgba(8,14,22,0.45) !important;
+}
+
+/* map primary text colors used across components */
+.dark .text-gray-900 { color: var(--text) !important; }
+.dark .text-gray-800 { color: var(--text) !important; }
+.dark .text-gray-700 { color: var(--muted) !important; }
+
+/* map hover light backgrounds to subtle dark variants */
+.dark .hover\:bg-gray-50:hover { background: rgba(255,255,255,0.02) !important; }
+.dark .hover\:bg-blue-50:hover { background: rgba(56,189,248,0.04) !important; }
+
+/* ensure dashed borders are visible in dark */
+.dark .border-dashed { border-style: dashed !important; }
+.dark .border-gray-300 { border-color: rgba(255,255,255,0.05) !important; }
+
+/* ensure modal/dialog surfaces are readable */
+.dark .shadow-2xl, .dark .shadow-lg, .dark .shadow-sm { box-shadow: 0 6px 18px rgba(0,0,0,0.6) !important; }
+
+/* small tweaks for fixed headers/footers which use bg-white/90 */
+.dark header.bg-white\/90, .dark footer.bg-white { background: linear-gradient(180deg, rgba(10,18,28,0.6), rgba(10,18,28,0.4)) !important; }
+
+/* Ensure global text legibility in dark mode (fallbacks for utilities that may not be mapped) */
+.dark, .dark body, .dark #root {
+	color: var(--text) !important;
+	background: var(--bg) !important;
+}
+
+/* Force common text elements to use the dark mode text token */
+.dark a,
+.dark p,
+.dark span,
+.dark li,
+.dark h1,
+.dark h2,
+.dark h3,
+.dark h4,
+.dark label,
+.dark button {
+	color: var(--text) !important;
+}
+
+/* Links should retain an accent color for affordance */
+.dark a { color: var(--primary) !important; }
+
+/* Make input placeholders readable in dark mode */
+.dark input::placeholder,
+.dark textarea::placeholder {
+	color: rgba(255,255,255,0.7) !important;
+}
+
+/* Ensure components that use 'text-white' or 'text-black' get mapped to readable text in dark */
+.dark .text-white { color: var(--text) !important; }
+.dark .text-black { color: var(--text) !important; }
